@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- 새로 도착하는 문자만 수신 (과거 문자 열람 READ_SMS 는 요청하지 않음: 최소 권한) -->
+  <uses-permission android:name="android.permission.RECEIVE_SMS" />
+  <application>
+    <receiver
+      android:name="com.jeollo.capture.SmsReceiver"
+      android:exported="true"
+      android:permission="android.permission.BROADCAST_SMS">
+      <intent-filter>
+        <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+      </intent-filter>
+    </receiver>
+    <service
+      android:name="com.jeollo.capture.FinancialNotificationListener"
+      android:exported="true"
+      android:label="절로착착 금융 알림 기록"
+      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

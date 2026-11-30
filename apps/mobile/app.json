@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "절로착착",
+    "slug": "jeollo-chakchak",
+    "scheme": "jeollo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B6E53"
+    },
+    "ios": {
+      "bundleIdentifier": "com.jeollo.chakchak",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "영수증 사진을 거래에 첨부하기 위해 사진 보관함에 접근합니다.",
+        "NSCameraUsageDescription": "영수증을 촬영해 거래에 첨부하기 위해 카메라를 사용합니다."
+      }
+    },
+    "android": {
+      "package": "com.jeollo.chakchak",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#0B6E53" },
+      "permissions": ["android.permission.RECEIVE_SMS"],
+      "blockedPermissions": ["android.permission.READ_SMS", "android.permission.SEND_SMS"]
+    },
+    "web": { "bundler": "metro" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        { "photosPermission": "영수증 사진을 거래에 첨부하기 위해 사진 보관함에 접근합니다." }
+      ]
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}

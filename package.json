@@ -1,0 +1,68 @@
+{
+  "name": "jeollo-chakchak",
+  "version": "0.1.0",
+  "private": true,
+  "description": "절로착착 가계부 - 돈이 절로 모이고, 지출이 착착 정리되는 스마트 가계부",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "npm run dev -w @jeollo/web",
+    "dev:api": "npm run dev -w @jeollo/api",
+    "dev:mobile": "npm run start -w @jeollo/mobile",
+    "build": "npm run db:generate && npm run build -w @jeollo/api && npm run build -w @jeollo/web",
+    "start": "concurrently -k -n api,web -c green,cyan \"npm run start -w @jeollo/api\" \"npm run start -w @jeollo/web\"",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test:unit && npm run test:api",
+    "test:unit": "vitest run --project shared",
+    "test:api": "node scripts/with-test-db.mjs vitest run --project api --no-file-parallelism",
+    "test:e2e": "playwright test",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:reset": "prisma migrate reset --force",
+    "db:studio": "prisma studio",
+    "docs:troubleshooting": "tsx scripts/gen-troubleshooting-doc.ts"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma",
+    "seed": "tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.19.1",
+    "bcryptjs": "^3.0.2",
+    "concurrently": "9.2.1",
+    "dotenv": "16.6.1",
+    "eslint": "9.39.4",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "globals": "16.5.0",
+    "prettier": "3.6.2",
+    "prisma": "6.19.3",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.46.4",
+    "vitest": "3.2.4"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
+}

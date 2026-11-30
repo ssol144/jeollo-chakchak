@@ -1,0 +1,45 @@
+{
+  "name": "@jeollo/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "절로착착 REST API 서버 (Express + Prisma)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jeollo/config": "*",
+    "@jeollo/shared": "*",
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "3.0.2",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.5",
+    "dotenv": "16.6.1",
+    "exceljs": "4.4.0",
+    "express": "5.1.0",
+    "express-rate-limit": "7.5.1",
+    "helmet": "8.1.0",
+    "jsonwebtoken": "9.0.2",
+    "multer": "2.5.0",
+    "node-html-parser": "7.0.1",
+    "nodemailer": "7.0.10",
+    "papaparse": "5.5.3",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.9",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.3",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/multer": "2.0.0",
+    "@types/nodemailer": "7.0.3",
+    "@types/papaparse": "5.3.16",
+    "@types/supertest": "6.0.3",
+    "iconv-lite": "^0.6.3",
+    "supertest": "7.1.4",
+    "tsup": "8.5.0"
+  }
+}

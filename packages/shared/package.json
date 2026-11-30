@@ -1,0 +1,19 @@
+{
+  "name": "@jeollo/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "웹·앱·API 공통 타입, 파서, 분류기, 계산 로직",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "decimal.js": "10.6.0",
+    "zod": "3.25.76"
+  }
+}

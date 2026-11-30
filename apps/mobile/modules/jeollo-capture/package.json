@@ -1,0 +1,7 @@
+{
+  "name": "jeollo-capture",
+  "version": "0.1.0",
+  "private": true,
+  "description": "절로착착 Android 금융 문자·알림 수집 네이티브 모듈 (사용자 동의 기반)",
+  "main": "index.ts"
+}

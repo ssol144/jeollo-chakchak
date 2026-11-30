@@ -1,0 +1,29 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+!.env.example
+dist/
+build/
+.next/
+out/
+coverage/
+*.log
+.DS_Store
+# Expo
+apps/mobile/.expo/
+apps/mobile/dist/
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/web-build/
+# Uploaded files (receipts) - never commit user data
+uploads/
+apps/api/uploads/
+# Playwright
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+apps/api/test-uploads/
+apps/mobile/dist-check/
+apps/mobile/.env

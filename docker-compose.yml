@@ -1,0 +1,62 @@
+# 절로착착 로컬 실행용 Docker Compose
+#   DB만 실행:  docker compose up -d db        (개발 시 권장 → npm run dev 로 앱 실행)
+#   전체 실행:  docker compose up -d --build   (DB + API + 웹을 컨테이너로 실행)
+# 운영 배포 시에는 아래 개발용 비밀번호·키를 반드시 바꾸고 HTTPS 리버스 프록시 뒤에서 운영하세요.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jeollo
+      POSTGRES_PASSWORD: jeollo_dev_pw
+      POSTGRES_DB: jeollo
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U jeollo -d jeollo']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://jeollo:jeollo_dev_pw@db:5432/jeollo?schema=public
+      # ⚠ 운영에서는 반드시 새로 생성한 값으로 교체 (.env.example 의 생성 명령 참고)
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-to-a-long-random-string-at-least-32-chars}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-ZGV2LW9ubHktZW5jcnlwdGlvbi1rZXktMzJieXRlcyE=}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      API_PORT: '4000'
+      BANK_API_KEY: ${BANK_API_KEY:-}
+      BANK_API_SECRET: ${BANK_API_SECRET:-}
+      SMTP_URL: ${SMTP_URL:-}
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    ports:
+      - '4000:4000'
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      API_BASE_URL: http://api:4000
+    ports:
+      - '3000:3000'
+
+volumes:
+  pgdata:
+  uploads:
